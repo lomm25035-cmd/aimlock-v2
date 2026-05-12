@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PANEL VIP 👑</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Consolas;
+}
+
+body{
+background:#000;
+color:#00ff99;
+padding:15px;
+overflow-x:hidden;
+}
+
+/* RGB */
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+border:4px solid #00ff99;
+animation:rgb 5s linear infinite;
+z-index:9999;
+}
+
+@keyframes rgb{
+
+0%{
+border-color:#ff0000;
+box-shadow:0 0 20px #ff0000 inset;
+}
+
+25%{
+border-color:#ffff00;
+box-shadow:0 0 20px #ffff00 inset;
+}
+
+50%{
+border-color:#00ff00;
+box-shadow:0 0 20px #00ff00 inset;
+}
+
+75%{
+border-color:#00ffff;
+box-shadow:0 0 20px #00ffff inset;
+}
+
+100%{
+border-color:#ff00ff;
+box-shadow:0 0 20px #ff00ff inset;
+}
+
+}
+
+.login{
+max-width:430px;
+margin:80px auto;
+background:#050505;
+border:2px solid #00ff99;
+border-radius:25px;
+padding:25px;
+}
+
+.title{
+font-size:40px;
+font-weight:bold;
+text-align:center;
+margin-bottom:20px;
+text-shadow:0 0 15px #00ff99;
+}
+
+.skull{
+font-size:90px;
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+height:55px;
+background:#000;
+border:2px solid #00ff99;
+border-radius:15px;
+padding:12px;
+font-size:17px;
+color:#00ff99;
+margin-bottom:15px;
+outline:none;
+}
+
+button{
+height:52px;
+border:none;
+border-radius:15px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.green{
+background:#00ff99;
+color:#000;
+width:100%;
+}
+
+#panel{
+display:none;
+max-width:550px;
+margin:auto;
+}
+
+.card{
+background:#050505;
+border:2px solid #00ff99;
+border-radius:22px;
+padding:18px;
+margin-bottom:15px;
+}
+
+.center{
+text-align:center;
+}
+
+.big{
+font-size:75px;
+margin:15px 0;
+}
+
+.label{
+font-size:14px;
+color:#aaa;
+margin-bottom:8px;
+}
+
+.value{
+font-size:22px;
+font-weight:bold;
+word-break:break-all;
+}
+
+/* FUNCTIONS */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+margin-top:15px;
+}
+
+.func{
+border:2px solid #00ff99;
+border-radius:18px;
+padding:18px;
+background:#000;
+text-align:center;
+min-height:170px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.func-icon{
+font-size:35px;
+margin-bottom:12px;
+}
+
+/* SWITCH */
+
+.switch{
+position:relative;
+width:70px;
+height:36px;
+margin-top:15px;
+}
+
+.switch input{
+display:none;
+}
+
+.slider{
+position:absolute;
+inset:0;
+background:#222;
+border:2px solid #00ff99;
+border-radius:50px;
+transition:.3s;
+}
+
+.slider:before{
+content:"";
+position:absolute;
+width:24px;
+height:24px;
+left:4px;
+top:4px;
+background:#00ff99;
+border-radius:50%;
+transition:.3s;
+}
+
+.switch input:checked + .slider{
+background:#00ff99;
+}
+
+.switch input:checked + .slider:before{
+transform:translateX(34px);
+background:#000;
+}
+
+/* GAME */
+
+.game-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+margin-top:15px;
+}
+
+.game{
+border:2px solid #00ff99;
+border-radius:18px;
+padding:15px;
+text-align:center;
+background:#000;
+cursor:pointer;
+}
+
+.game img{
+width:75px;
+margin-bottom:10px;
+}
+
+/* FPS */
+
+.ecg{
+width:100%;
+height:80px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.ecg svg{
+width:200%;
+height:100%;
+animation:move 3s linear infinite;
+}
+
+.ecg path{
+fill:none;
+stroke:#00ff99;
+stroke-width:4;
+}
+
+@keyframes move{
+
+0%{
+transform:translateX(0);
+}
+
+100%{
+transform:translateX(-50%);
+}
+
+}
+
+/* LOADING */
+
+.loading{
+display:none;
+position:fixed;
+inset:0;
+background:#000d;
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+
+.loading-box{
+background:#000;
+padding:35px;
+border-radius:25px;
+border:3px solid #00ff99;
+text-align:center;
+box-shadow:0 0 25px #00ff99;
+}
+
+.spin{
+font-size:70px;
+margin-bottom:15px;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+0%{
+transform:rotate(0deg);
+}
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+
+<div class="loading" id="loading">
+
+<div class="loading-box">
+
+<div class="spin">⚡</div>
+
+<div style="font-size:28px;font-weight:bold;">
+ĐANG KIỂM TRA KEY...
+</div>
+
+</div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div class="login" id="loginPage">
+
+<div class="title">
+PANEL VIP 👑
+</div>
+
+<div class="skull">
+💀
+</div>
+
+<input
+type="text"
+id="keyInput"
+placeholder="NHẬP KEY FIREBASE">
+
+<button
+class="green"
+onclick="login()">
+
+ĐĂNG NHẬP
+
+</button>
+
+<div style="
+margin-top:18px;
+text-align:center;
+font-size:14px;
+color:#aaa;
+">
+
+HỆ THỐNG DEVICE LOCK 🔒
+
+</div>
+
+</div>
+
+<!-- PANEL -->
+
+<div id="panel">
+
+<div class="card center">
+
+<div class="title">
+PANEL VIP 👑
+</div>
+
+<div class="big">
+👑
+</div>
+
+<button
+class="green"
+onclick="logout()">
+
+ĐĂNG XUẤT
+
+</button>
+
+</div>
+
+<!-- INFO -->
+
+<div class="card">
+
+<div class="label">
+KEY ACTIVE
+</div>
+
+<div class="value" id="showKey">
+NONE
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="label">
+THỜI GIAN KEY
+</div>
+
+<div class="value" id="timeKey">
+0D 0H 0M 0S
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="label">
+MÃ THIẾT BỊ
+</div>
+
+<div class="value" id="deviceId">
+DEVICE
+</div>
+
+</div>
+
+<!-- FUNCTIONS -->
+
+<div class="card">
+
+<div class="title" style="font-size:25px;">
+⚙ CHỨC NĂNG
+</div>
+
+<div class="grid">
+
+<div class="func">
+<div class="func-icon">🎯</div>
+<div>NHẸ TÂM</div>
+
+<label class="switch">
+<input type="checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+<div class="func">
+<div class="func-icon">🔒</div>
+<div>KHOÁ VÙNG ĐẦU</div>
+
+<label class="switch">
+<input type="checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+<div class="func">
+<div class="func-icon">⚡</div>
+<div>AIMLOCK</div>
+
+<label class="switch">
+<input type="checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+<div class="func">
+<div class="func-icon">🧠</div>
+<div>HEAD LOCK</div>
+
+<label class="switch">
+<input type="checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+<div class="func">
+<div class="func-icon">🔥</div>
+<div>FIX LỐ</div>
+
+<label class="switch">
+<input type="checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+<div class="func">
+<div class="func-icon">📳</div>
+<div>FIX RUNG</div>
+
+<label class="switch">
+<input type="checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FREE FIRE -->
+
+<div class="card">
+
+<div class="title" style="font-size:25px;">
+🎮 FREE FIRE
+</div>
+
+<div class="game-grid">
+
+<div class="game" onclick="openFF()">
+
+<img src="https://i.imgur.com/W7QZ8pH.png">
+
+<div>FREE FIRE</div>
+
+</div>
+
+<div class="game" onclick="openFFMAX()">
+
+<img src="https://i.imgur.com/W7QZ8pH.png">
+
+<div>FREE FIRE MAX</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FPS -->
+
+<div class="card">
+
+<div class="title" style="font-size:25px;">
+📊 FPS
+</div>
+
+<div
+style="font-size:28px;text-align:center;"
+id="fps">
+
+120 FPS
+
+</div>
+
+<div class="ecg">
+
+<svg viewBox="0 0 1000 100">
+
+<path d="
+M0 50
+L40 50
+L60 10
+L80 90
+L100 50
+L140 50
+L160 10
+L180 90
+L200 50
+L1000 50
+"/>
+
+</svg>
+
+</div>
+
+</div>
+
+</div>
+
+<script type="module">
+
+import {
+initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getDatabase,
+ref,
+get,
+update
+}
+from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* FIREBASE */
+
+const firebaseConfig = {
+
+apiKey:
+"AIzaSyCr0wIFMWwT93HpFzfEWGbN3oQPIl4qAGo",
+
+authDomain:
+"key-system-74f31.firebaseapp.com",
+
+databaseURL:
+"https://key-system-74f31-default-rtdb.firebaseio.com",
+
+projectId:
+"key-system-74f31",
+
+storageBucket:
+"key-system-74f31.appspot.com",
+
+messagingSenderId:
+"681195648413",
+
+appId:
+"1:681195648413:web:9c7305cca620adafffeb74"
+
+};
+
+const app =
+initializeApp(firebaseConfig);
+
+const db =
+getDatabase(app);
+
+/* LOGIN */
+
+window.login =
+async function(){
+
+const key =
+document.getElementById("keyInput")
+.value.trim();
+
+if(!key){
+
+alert("NHẬP KEY");
+return;
+
+}
+
+document.getElementById("loading")
+.style.display =
+"flex";
+
+try{
+
+let myDevice =
+localStorage.getItem("my_device");
+
+if(!myDevice){
+
+myDevice =
+"DEVICE-"
++
+Math.random()
+.toString(36)
+.substring(2,12)
+.toUpperCase();
+
+localStorage.setItem(
+"my_device",
+myDevice
+);
+
+}
+
+document.getElementById("deviceId")
+.innerText =
+myDevice;
+
+const keyRef =
+ref(db,"keys/" + key);
+
+const snap =
+await get(keyRef);
+
+if(!snap.exists()){
+
+document.getElementById("loading")
+.style.display =
+"none";
+
+alert("KEY KHÔNG TỒN TẠI");
+
+return;
+
+}
+
+const data =
+snap.val();
+
+if(
+Date.now()
+>=
+Number(data.expire)
+){
+
+document.getElementById("loading")
+.style.display =
+"none";
+
+alert("KEY ĐÃ HẾT HẠN");
+
+return;
+
+}
+
+if(data.banned){
+
+document.getElementById("loading")
+.style.display =
+"none";
+
+alert("KEY ĐÃ BỊ BAN");
+
+return;
+
+}
+
+/* DEVICE LOCK */
+
+if(
+data.device
+&&
+data.device !== myDevice
+){
+
+document.getElementById("loading")
+.style.display =
+"none";
+
+alert(
+"KEY ĐÃ GẮN VỚI THIẾT BỊ KHÁC"
+);
+
+return;
+
+}
+
+if(!data.device){
+
+await update(
+keyRef,
+{
+device: myDevice,
+online:true,
+status:"ONLINE"
+}
+);
+
+}else{
+
+await update(
+keyRef,
+{
+online:true,
+status:"ONLINE"
+}
+);
+
+}
+
+localStorage.setItem(
+"panel_key",
+key
+);
+
+document.getElementById("showKey")
+.innerText =
+key;
+
+document.getElementById("loginPage")
+.style.display =
+"none";
+
+document.getElementById("panel")
+.style.display =
+"block";
+
+startCountdown(
+Number(data.expire)
+);
+
+setTimeout(()=>{
+
+document.getElementById("loading")
+.style.display =
+"none";
+
+},1200);
+
+}catch(e){
+
+document.getElementById("loading")
+.style.display =
+"none";
+
+alert("LỖI FIREBASE");
+
+console.log(e);
+
+}
+
+}
+
+/* COUNTDOWN */
+
+function startCountdown(expire){
+
+clearInterval(window.timer);
+
+window.timer =
+setInterval(()=>{
+
+let remain =
+expire - Date.now();
+
+if(remain <= 0){
+
+clearInterval(window.timer);
+
+document.getElementById("timeKey")
+.innerText =
+"HẾT HẠN";
+
+return;
+
+}
+
+let d =
+Math.floor(remain / 86400000);
+
+let h =
+Math.floor(
+(remain % 86400000)
+/ 3600000
+);
+
+let m =
+Math.floor(
+(remain % 3600000)
+/ 60000
+);
+
+let s =
+Math.floor(
+(remain % 60000)
+/ 1000
+);
+
+document.getElementById("timeKey")
+.innerText =
+d+"D "+
+h+"H "+
+m+"M "+
+s+"S";
+
+},1000);
+
+}
+
+/* AUTO LOGIN */
+
+window.onload =
+async ()=>{
+
+const key =
+localStorage.getItem(
+"panel_key"
+);
+
+if(!key) return;
+
+const snap =
+await get(
+ref(db,"keys/" + key)
+);
+
+if(!snap.exists()) return;
+
+const data =
+snap.val();
+
+document.getElementById("showKey")
+.innerText =
+key;
+
+document.getElementById("loginPage")
+.style.display =
+"none";
+
+document.getElementById("panel")
+.style.display =
+"block";
+
+startCountdown(
+Number(data.expire)
+);
+
+}
+
+/* LOGOUT */
+
+window.logout =
+function(){
+
+localStorage.clear();
+
+location.reload();
+
+}
+
+/* FPS */
+
+setInterval(()=>{
+
+document.getElementById("fps")
+.innerText =
+(
+90 +
+Math.floor(
+Math.random()*150
+)
+)
++
+" FPS";
+
+},1000);
+
+/* APP STORE */
+
+window.openFF =
+function(){
+
+window.open(
+"https://apps.apple.com/app/free-fire/id1300146617"
+);
+
+}
+
+window.openFFMAX =
+function(){
+
+window.open(
+"https://apps.apple.com/app/free-fire-max/id1480516829"
+);
+
+}
+
+</script>
+
+</body>
+</html>
